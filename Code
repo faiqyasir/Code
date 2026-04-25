@@ -1,0 +1,547 @@
+Lab 1:
+def reverse_string(s):
+   rev = ""
+   for ch in s:
+       rev = ch + rev
+   return rev
+ 
+print(reverse_string("hello"))
+ 
+ 
+class Vector:
+   def __init__(self, x, y):
+       self.x = x
+       self.y = y
+ 
+   def add(self, other):
+       return Vector(self.x + other.x, self.y + other.y)
+ 
+   def dot(self, other):
+       return self.x * other.x + self.y * other.y
+ 
+ 
+ 
+import random
+ 
+freq = {}
+ 
+for _ in range(100):
+   roll = random.randint(1, 6)
+   freq[roll] = freq.get(roll, 0) + 1
+ 
+print(freq)  
+ 
+ 
+ 
+nums = [1,2,3,4,5,6,7,8]
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)
+ 
+ 
+ 
+ 
+for i in range(1, 11):
+   for j in range(1, 11):
+       print(i*j, end="\t")
+   print()
+ 
+ 
+ 
+ 
+try:
+   x = int(input("Enter number: "))
+   print(x)
+except ValueError:
+   print("Invalid input")
+ 
+ 
+ 
+from functools import lru_cache
+ 
+@lru_cache(None)
+def fib(n):
+   if n <= 1:
+       return n
+   return fib(n-1) + fib(n-2)
+ 
+print(fib(10))
+ 
+ 
+ 
+ 
+print([x**2 for x in range(10) if x % 2 == 0])
+ 
+ 
+ 
+ 
+ 
+def primes(n):
+   for num in range(2, n):
+       for i in range(2, int(num**0.5)+1):
+           if num % i == 0:
+               break
+       else:
+           yield num
+ 
+print(list(primes(30)))
+ 
+ 
+ 
+ 
+ 
+ 
+class Calc:
+   def add(self, a, b): return a + b
+   def sub(self, a, b): return a - b
+   def mul(self, a, b): return a * b
+   def div(self, a, b): return a / b
+ 
+c = Calc()
+print(c.add(5,3))
+ 
+ 
+ 
+ 
+ 
+import timeit
+ 
+print(timeit.timeit("[i for i in range(1000)]", number=1000))
+print(timeit.timeit("(i for i in range(1000))", number=1000))
+ 
+ 
+ 
+ 
+ 
+class BankAccount:
+   def __init__(self, balance=0):
+       self.balance = balance
+ 
+   def deposit(self, amt):
+       self.balance += amt
+ 
+   def withdraw(self, amt):
+       if amt <= self.balance:
+           self.balance -= amt
+       else:
+           print("Insufficient funds")
+ 
+acc = BankAccount()
+acc.deposit(100)
+acc.withdraw(50)
+print(acc.balance)
+
+ 
+lab 2:
+import numpy as np
+ 
+A = np.array([[1,2,3],[4,5,6],[7,8,9]])
+B = np.array([[9,8,7],[6,5,4],[3,2,1]])
+ 
+C = np.dot(A, B)
+print(C)
+ 
+ 
+ 
+import pandas as pd
+ 
+df1 = pd.DataFrame({'id':[1,2,3], 'name':['A','B','C']})
+df2 = pd.DataFrame({'id':[1,2,3], 'marks':[80,90,85]})
+ 
+merged = pd.merge(df1, df2, on='id')
+print(merged)
+ 
+ 
+ 
+ 
+import matplotlib.pyplot as plt
+import numpy as np
+ 
+x = np.arange(10)
+ 
+fig, ax = plt.subplots(2,2)
+ 
+ax[0,0].plot(x, x)
+ax[0,1].plot(x, x**2)
+ax[1,0].plot(x, x**3)
+ax[1,1].plot(x, np.sqrt(x))
+ 
+plt.show()
+ 
+ 
+ 
+ 
+conda env export > env.yml
+ 
+ 
+ 
+from IPython.display import display, HTML
+ 
+display(HTML("""
+<style>
+body {
+   background-color: #f0f0f0;
+}
+</style>
+"""))
+ 
+ 
+ 
+ 
+ 
+import numpy as np
+ 
+data = np.random.randn(1000)
+ 
+print("Mean:", np.mean(data))
+print("Std:", np.std(data))
+print("Min:", np.min(data))
+print("Max:", np.max(data))
+ 
+ 
+ 
+ 
+ 
+import pandas as pd
+ 
+df = pd.DataFrame({
+   'group':['A','A','B','B'],
+   'score':[80,90,70,60]
+})
+ 
+print(df.groupby('group')['score'].mean())
+ 
+ 
+ 
+ 
+ 
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+ 
+df = pd.DataFrame({
+   'a':[1,2,3,4],
+   'b':[4,3,2,1],
+   'c':[2,3,4,5]
+})
+ 
+corr = df.corr()
+ 
+sns.heatmap(corr, annot=True)
+plt.show()
+ 
+ 
+ 
+ 
+ 
+ 
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+ 
+fig, ax = plt.subplots()
+x = np.linspace(0, 2*np.pi, 100)
+line, = ax.plot(x, np.sin(x))
+ 
+def update(i):
+   line.set_ydata(np.sin(x + i/10))
+   return line,
+ 
+ani = animation.FuncAnimation(fig, update, frames=100, interval=50)
+plt.show()
+ 
+ 
+ 
+ 
+import time
+import numpy as np
+ 
+# Loop
+start = time.time()
+a = []
+for i in range(100000):
+   a.append(i*2)
+print("Loop time:", time.time()-start)
+ 
+# Vectorized
+start = time.time()
+b = np.arange(100000)*2
+print("Vectorized time:", time.time()-start)
+ 
+ 
+ 
+ 
+lab 3:
+import numpy as np
+import pandas as pd
+from sklearn.impute import KNNImputer
+ 
+df = pd.DataFrame({
+   'A':[1,2,np.nan,4],
+   'B':[5,np.nan,7,8]
+})
+ 
+imputer = KNNImputer(n_neighbors=2)
+df_imputed = imputer.fit_transform(df)
+ 
+print(df_imputed)
+ 
+ 
+ 
+from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+ 
+iris = load_iris()
+X = iris.data
+ 
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X)
+ 
+print(X_pca[:5])
+ 
+ 
+ 
+ 
+from sklearn.preprocessing import PolynomialFeatures
+import numpy as np
+ 
+X = np.array([[1],[2],[3]])
+ 
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+ 
+print(X_poly)
+ 
+ 
+ 
+import numpy as np
+ 
+data = np.array([10,12,12,13,12,100,11,10])
+ 
+Q1 = np.percentile(data, 25)
+Q3 = np.percentile(data, 75)
+ 
+IQR = Q3 - Q1
+ 
+lower = Q1 - 1.5*IQR
+upper = Q3 + 1.5*IQR
+ 
+outliers = data[(data < lower) | (data > upper)]
+print(outliers)
+ 
+ 
+ 
+ 
+ 
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+ 
+df = pd.DataFrame({'color':['red','blue','green','blue']})
+ 
+# Label Encoding
+le = LabelEncoder()
+df['label'] = le.fit_transform(df['color'])
+ 
+# One-hot Encoding
+one_hot = pd.get_dummies(df['color'])
+ 
+print(df)
+print(one_hot)
+ 
+ 
+ 
+ 
+ 
+ 
+from sklearn.model_selection import train_test_split
+ 
+X = [[i] for i in range(10)]
+y = [0,0,0,0,0,1,1,1,1,1]
+ 
+X_train, X_test, y_train, y_test = train_test_split(
+   X, y, test_size=0.3, stratify=y
+)
+ 
+print(y_train)
+ 
+ 
+ 
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+ 
+iris = load_iris()
+X, y = iris.data, iris.target
+ 
+model = RandomForestClassifier()
+model.fit(X, y)
+ 
+print(model.feature_importances_)
+ 
+ 
+ 
+ 
+ 
+ 
+from sklearn.feature_extraction.text import TfidfVectorizer
+ 
+docs = ["I love ML", "ML is fun", "I love coding"]
+ 
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(docs)
+ 
+print(X.toarray())
+ 
+ 
+ 
+from sklearn.preprocessing import OrdinalEncoder
+import numpy as np
+ 
+X = np.array([["low"],["medium"],["high"]])
+ 
+encoder = OrdinalEncoder(categories=[["low","medium","high"]])
+X_enc = encoder.fit_transform(X)
+ 
+print(X_enc)
+ 
+ 
+ 
+ 
+ 
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+ 
+pipe = Pipeline([
+   ('scaler', StandardScaler()),
+   ('model', LogisticRegression())
+])
+ 
+print(pipe)
+ 
+lab 4:
+import pandas as pd
+ 
+df = pd.DataFrame({
+   'product':['A','A','B','B'],
+   'month':['Jan','Feb','Jan','Feb'],
+   'sales':[100,150,200,250]
+})
+ 
+pivot = df.pivot_table(values='sales', index='product', columns='month', aggfunc='sum')
+print(pivot)
+ 
+ 
+ 
+import pandas as pd
+ 
+df = pd.DataFrame({'price':[10,12,13,15,18,20]})
+ 
+df['rolling_mean'] = df['price'].rolling(window=3).mean()
+print(df)
+ 
+ 
+ 
+ 
+ 
+import pandas as pd
+ 
+arrays = [
+   ['A','A','B','B'],
+   [1,2,1,2]
+]
+ 
+index = pd.MultiIndex.from_arrays(arrays, names=('group','id'))
+ 
+df = pd.DataFrame({'value':[10,20,30,40]}, index=index)
+print(df)
+ 
+ 
+ 
+ 
+ 
+ 
+import pandas as pd
+ 
+df = pd.DataFrame({
+   'name':['Ali','Sara','John'],
+   'age':[20,25,30]
+})
+ 
+result = df.query("age > 22")
+print(result)
+
+ 
+ 
+import pandas as pd
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+ 
+df = pd.DataFrame({
+   'x1':[1,2,3,4],
+   'x2':[2,4,6,8],
+   'x3':[5,3,2,1]
+})
+ 
+vif = pd.DataFrame()
+vif["feature"] = df.columns
+vif["VIF"] = [variance_inflation_factor(df.values, i) for i in range(df.shape[1])]
+ 
+print(vif)
+
+ 
+from imblearn.over_sampling import SMOTE
+ 
+X = [[1],[2],[3],[4],[5]]
+y = [0,0,0,1,1]
+ 
+sm = SMOTE()
+X_res, y_res = sm.fit_resample(X, y)
+ 
+print(y_res)
+
+ 
+import pandas as pd
+ 
+df = pd.DataFrame({'value':[10,20,30,40,50]})
+ 
+df['lag1'] = df['value'].shift(1)
+df['lag2'] = df['value'].shift(2)
+ 
+print(df)
+ 
+ 
+ 
+ 
+from sklearn.preprocessing import LabelEncoder
+import pandas as pd
+ 
+df = pd.DataFrame({'city':['Lahore','Karachi','Lahore']})
+ 
+le = LabelEncoder()
+df['encoded'] = le.fit_transform(df['city'])
+ 
+print(df)
+ 
+ 
+ 
+from sklearn.preprocessing import RobustScaler
+import numpy as np
+ 
+X = np.array([[10],[12],[14],[100]])
+ 
+scaler = RobustScaler()
+X_scaled = scaler.fit_transform(X)
+ 
+print(X_scaled)
+ 
+ 
+ 
+ 
+from ydata_profiling import ProfileReport
+import pandas as pd
+ 
+df = pd.DataFrame({
+   'A':[1,2,3],
+   'B':[4,5,6]
+})
+ 
+profile = ProfileReport(df, title="EDA Report")
+profile.to_file("report.html")
